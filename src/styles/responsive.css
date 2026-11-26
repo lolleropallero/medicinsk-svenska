@@ -473,6 +473,11 @@
     max-width: none;
   }
 }
+@media (max-width: 440px) {
+  .site-header .brand-name {
+    display: none;
+  }
+}
 @media (max-width: 360px) {
   .wrap,
   .wrap-wide {
@@ -483,9 +488,6 @@
   }
   .site-header {
     min-height: 52px;
-  }
-  .site-header .brand-name {
-    display: none;
   }
   .brand-mark {
     width: 36px;

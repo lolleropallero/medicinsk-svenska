@@ -10,9 +10,15 @@ test('desktop and mobile navigation reach all 500 cards and reverse the vocabula
   await page.goto('/arkisanasto/');
   await page.getByRole('link', { name: 'Lauserungot', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Arjen lauserungot');
-  await page.setViewportSize({ width: 320, height: 720 });
-  await expect(page.getByRole('link', { name: 'Lauserungot', exact: true })).toHaveAttribute('aria-current', 'page');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  for (const width of [390, 360, 320]) {
+    await page.setViewportSize({ width, height: 720 });
+    const menu = page.getByRole('navigation', { name: 'Arjen ruotsi' });
+    const frames = menu.getByRole('link', { name: 'Lauserungot', exact: true });
+    await expect(frames).toHaveAttribute('aria-current', 'page');
+    const vocabulary = menu.getByRole('link', { name: 'Arkisanasto', exact: true });
+    expect((await frames.boundingBox())!.y).toBe((await vocabulary.boundingBox())!.y);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
   await page.getByLabel('Kaikki', { exact: true }).check();
   await page.getByLabel('Ruotsi → suomi').check();
   await page.getByRole('link', { name: /Kaikki lauserungot/ }).click();

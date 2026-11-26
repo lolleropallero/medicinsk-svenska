@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FlashcardExercise from '../../components/FlashcardExercise.astro';
+import { frameCards, frameDecks } from '../../lib/sentence-frames';
+---
+<BaseLayout title="Lauserunkoharjoitus">
+  <FlashcardExercise cards={frameCards} decks={frameDecks} returnHref="/lauserungot/"
+    returnLabel="Takaisin lauserunkoihin" allLabel="Kaikki lauserungot"
+    storageKey="medicinsk-svenska.sentence-frame-session.v1" mixPreviousRound="across-visits"/>
+</BaseLayout>

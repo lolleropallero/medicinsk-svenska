@@ -17,7 +17,13 @@
   .desktop-metagame {
     display: none;
   }
-  .mobile-everyday-link {
+  .mobile-collections {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+  .mobile-collections a {
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -30,7 +36,7 @@
     text-decoration: none;
     background: rgba(255, 255, 255, .1);
   }
-  .mobile-everyday-link[aria-current="page"] { box-shadow: inset 0 -3px var(--sv-yellow); }
+  .mobile-collections a[aria-current="page"] { box-shadow: inset 0 -3px var(--sv-yellow); }
   .mobile-navigation {
     position: fixed;
     z-index: 25;

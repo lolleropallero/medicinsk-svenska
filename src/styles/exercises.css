@@ -223,6 +223,15 @@
   overflow-wrap: break-word;
   hyphens: none;
 }
+#frame-cue {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+.frame-slot {
+  font-weight: 400;
+}
 #answer-area {
   display: flex;
   width: 100%;

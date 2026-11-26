@@ -153,7 +153,34 @@ function startApp() {
     showInvalidRequest(configuration.mode === 'difficult' ? 'empty-difficult' : configuration.mode === 'review' ? 'empty-review' : 'invalid');
     return;
   }
-  let session = storedSession ?? createSession(sourceCards, configuration);
+  const roundHistoryKey = app.dataset.mixPreviousRound === 'across-visits' && (configuration.mode === 'lucky' || configuration.mode === 'deck')
+    ? `${STORAGE_KEY}.last-round.${configuration.sourceDeckId ?? 'all'}`
+    : undefined;
+
+  function startFromSetup() {
+    if (roundHistoryKey) {
+      try {
+        const ids: unknown = JSON.parse(localStorage.getItem(roundHistoryKey) ?? 'null');
+        if (Array.isArray(ids) && ids.length > 0 && ids.every(id => typeof id === 'string')) {
+          return createNewRoundSession(sourceCards, { ...configuration, selectedCardIds: ids }, configuration.sessionId, Date.now(), Math.random, { mixPreviousRound: true });
+        }
+      } catch {
+        // The first round can start without browser history.
+      }
+    }
+    return createSession(sourceCards, configuration);
+  }
+
+  let session = storedSession ?? startFromSetup();
+  function rememberRound() {
+    if (!roundHistoryKey) return;
+    try {
+      localStorage.setItem(roundHistoryKey, JSON.stringify(session.selectedCardIds));
+    } catch {
+      // The summary can still start a mixed round using the current in-memory selection.
+    }
+  }
+  if (!storedSession) rememberRound();
   const sourceId = session.mode === 'deck' ? session.sourceDeckId! : session.mode;
   dispatchProgress({ type:'session-started', eventId:`flashcards:${session.sessionId}:started`, sessionId:session.sessionId,
     mode:'flashcards', sourceId, selectedCount:session.selectedCardIds.length, occurredAt:session.startedAt });
@@ -376,11 +403,28 @@ function startApp() {
     }
     hideExerciseModes();
     flashcard.hidden = false;
-    flashcardModeTag.hidden = session.answerMode !== 'mixed';
+    flashcardModeTag.hidden = !card.frame && session.answerMode !== 'mixed';
+    flashcardModeTag.textContent = card.frame?.tense ?? 'Kortit';
     byId('front-term').textContent = sides.front;
     byId('front-term').lang = session.direction === 'fi-sv' ? 'fi' : 'sv';
     byId('back-term').textContent = sides.back;
     byId('back-term').lang = session.direction === 'fi-sv' ? 'sv' : 'fi';
+    const frameCue = byId('frame-cue');
+    frameCue.hidden = !card.frame;
+    if (card.frame) {
+      const target = session.direction === 'fi-sv' ? 'sv' : 'fi';
+      const [start, end] = card.frame[target];
+      const word = byId('frame-cue-word');
+      word.textContent = sides.back.slice(start, end);
+      word.lang = target;
+      const slot = document.createElement('span');
+      slot.className = 'frame-slot';
+      slot.textContent = word.textContent;
+      byId('back-term').replaceChildren(sides.back.slice(0, start), slot, sides.back.slice(end));
+      flashcard.setAttribute('aria-describedby', session.revealed
+        ? 'flashcard-mode-tag front-term frame-cue back-term'
+        : 'flashcard-mode-tag front-term frame-cue');
+    }
     flashcard.dataset.direction=session.direction;
     flashcard.classList.toggle('source-flashcard', card.selfAssessmentOnly === true);
     const grammar = card.selfAssessmentOnly ? '' : [partOfSpeechLabel(card.partOfSpeech), card.inflection].filter(Boolean).join(' · ');
@@ -442,8 +486,9 @@ function startApp() {
       }
     }
     session = createNewRoundSession(sourceCards, session, sessionId, Date.now(), Math.random, {
-      mixPreviousRound: app.dataset.mixPreviousRound === 'true',
+      mixPreviousRound: app.dataset.mixPreviousRound === 'true' || app.dataset.mixPreviousRound === 'across-visits',
     });
+    rememberRound();
     configuration = {
       sessionId,
       mode: session.mode,

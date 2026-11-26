@@ -1,0 +1,545 @@
+[
+  {
+    "id": "tuntemukset",
+    "nameFi": "Tunteminen ja huomaaminen",
+    "frames": [
+      {
+        "id": "milta-tuntuu",
+        "fi": "Miltä [polvi] tuntuu?",
+        "sv": "Hur känns [knät]?",
+        "pastFi": "Miltä [polvi] tuntui?",
+        "pastSv": "Hur kändes [knät]?"
+      },
+      {
+        "id": "sattuuko",
+        "fi": "Sattuuko sinua [selkään]?",
+        "sv": "Har du ont i [ryggen]?",
+        "pastFi": "Sattuiko sinua [selkään]?",
+        "pastSv": "Hade du ont i [ryggen]?"
+      },
+      {
+        "id": "kirvelee-hieman",
+        "fi": "[Haava] kirvelee vähän.",
+        "sv": "[Såret] svider lite.",
+        "pastFi": "[Haava] kirveli vähän.",
+        "pastSv": "[Såret] sved lite."
+      },
+      {
+        "id": "puutuu-helposti",
+        "fi": "[Jalkani] puutuu helposti.",
+        "sv": "[Min fot] somnar lätt.",
+        "pastFi": "[Jalkani] puutui helposti.",
+        "pastSv": "[Min fot] somnade lätt."
+      },
+      {
+        "id": "huimaa-kun",
+        "fi": "Minua huimaa, kun [nousen seisomaan].",
+        "sv": "Jag blir yr när [jag reser mig upp].",
+        "pastFi": "Minua huimasi, kun [nousin seisomaan].",
+        "pastSv": "Jag blev yr när [jag reste mig upp]."
+      },
+      {
+        "id": "maistuu-kitkeralta",
+        "fi": "[Kahvi] maistuu kitkerältä.",
+        "sv": "[Kaffet] smakar beskt.",
+        "pastFi": "[Kahvi] maistui kitkerältä.",
+        "pastSv": "[Kaffet] smakade beskt."
+      },
+      {
+        "id": "taalla-haisee",
+        "fi": "Täällä haisee [savulta].",
+        "sv": "Här luktar det [rök].",
+        "pastFi": "Täällä haisi [savulta].",
+        "pastSv": "Här luktade det [rök]."
+      },
+      {
+        "id": "erotan-juuri-ja-juuri",
+        "fi": "Erotan juuri ja juuri [kirjaimet].",
+        "sv": "Jag kan precis urskilja [bokstäverna].",
+        "pastFi": "Erotin juuri ja juuri [kirjaimet].",
+        "pastSv": "Jag kunde precis urskilja [bokstäverna]."
+      },
+      {
+        "id": "kuuletko-selvasti",
+        "fi": "Kuuletko [musiikin] selvästi?",
+        "sv": "Hör du [musiken] tydligt?",
+        "pastFi": "Kuulitko [musiikin] selvästi?",
+        "pastSv": "Hörde du [musiken] tydligt?"
+      },
+      {
+        "id": "en-huomaa",
+        "fi": "En huomaa mitään [eroa].",
+        "sv": "Jag märker ingen [skillnad].",
+        "pastFi": "En huomannut mitään [eroa].",
+        "pastSv": "Jag märkte ingen [skillnad]."
+      },
+      {
+        "id": "tunnistan-heti",
+        "fi": "Tunnistan [hajun] heti.",
+        "sv": "Jag känner genast igen [lukten].",
+        "pastFi": "Tunnistin [hajun] heti.",
+        "pastSv": "Jag kände genast igen [lukten]."
+      },
+      {
+        "id": "huolestuttaako",
+        "fi": "Huolestuttaako [tulos] sinua?",
+        "sv": "Oroar [resultatet] dig?",
+        "pastFi": "Huolestuttiko [tulos] sinua?",
+        "pastSv": "Oroade [resultatet] dig?"
+      },
+      {
+        "id": "pelkaan",
+        "fi": "Pelkään [neuloja].",
+        "sv": "Jag är rädd för [nålar].",
+        "pastFi": "Pelkäsin [neuloja].",
+        "pastSv": "Jag var rädd för [nålar]."
+      },
+      {
+        "id": "kuulostaa-tutulta",
+        "fi": "Minusta [ääni] kuulostaa tutulta.",
+        "sv": "Jag tycker att [ljudet] låter bekant.",
+        "pastFi": "Minusta [ääni] kuulosti tutulta.",
+        "pastSv": "Jag tyckte att [ljudet] lät bekant."
+      },
+      {
+        "id": "en-tunne",
+        "fi": "En tunne [sormenpäitäni].",
+        "sv": "Jag känner inte [mina fingertoppar].",
+        "pastFi": "En tuntenut [sormenpäitäni].",
+        "pastSv": "Jag kände inte [mina fingertoppar]."
+      },
+      {
+        "id": "en-kesta",
+        "fi": "En kestä [kovia ääniä].",
+        "sv": "Jag står inte ut med [höga ljud].",
+        "pastFi": "En kestänyt [kovia ääniä].",
+        "pastSv": "Jag stod inte ut med [höga ljud]."
+      },
+      {
+        "id": "viihdytko",
+        "fi": "Viihdytkö [kotona]?",
+        "sv": "Trivs du [hemma]?",
+        "pastFi": "Viihdyitkö [kotona]?",
+        "pastSv": "Trivdes du [hemma]?"
+      },
+      {
+        "id": "palelen-jopa",
+        "fi": "Palelen jopa [sisällä].",
+        "sv": "Jag fryser till och med [inomhus].",
+        "pastFi": "Palelin jopa [sisällä].",
+        "pastSv": "Jag frös till och med [inomhus]."
+      },
+      {
+        "id": "heraan-siihen-etta",
+        "fi": "Herään siihen, että [minua yskittää].",
+        "sv": "Jag vaknar av att [jag hostar].",
+        "pastFi": "Heräsin siihen, että [minua yskitti].",
+        "pastSv": "Jag vaknade av att [jag hostade]."
+      },
+      {
+        "id": "olo-helpottuu-kun",
+        "fi": "Olo helpottuu, kun [istun alas].",
+        "sv": "Det känns bättre när [jag sätter mig].",
+        "pastFi": "Olo helpottui, kun [istuin alas].",
+        "pastSv": "Det kändes bättre när [jag satte mig]."
+      },
+      {
+        "id": "vasyttaa-jalkeen",
+        "fi": "Minua väsyttää [lounaan] jälkeen.",
+        "sv": "Jag känner mig trött efter [lunchen].",
+        "pastFi": "Minua väsytti [lounaan] jälkeen.",
+        "pastSv": "Jag kände mig trött efter [lunchen]."
+      },
+      {
+        "id": "on-mukavaa",
+        "fi": "On mukavaa [kävellä ulkona].",
+        "sv": "Det är skönt att [promenera ute].",
+        "pastFi": "Oli mukavaa [kävellä ulkona].",
+        "pastSv": "Det var skönt att [promenera ute]."
+      },
+      {
+        "id": "tuntuuko-silta-etta",
+        "fi": "Tuntuuko siltä, että [huone pyörii]?",
+        "sv": "Känns det som om [rummet snurrar]?",
+        "pastFi": "Tuntuiko siltä, että [huone pyöri]?",
+        "pastSv": "Kändes det som om [rummet snurrade]?"
+      },
+      {
+        "id": "haikaisee",
+        "fi": "[Valo] häikäisee minua.",
+        "sv": "Jag blir bländad av [ljuset].",
+        "pastFi": "[Valo] häikäisi minua.",
+        "pastSv": "Jag blev bländad av [ljuset]."
+      },
+      {
+        "id": "hairitsee-eniten",
+        "fi": "Minua häiritsee eniten [hälinä].",
+        "sv": "Det som stör mig mest är [sorlet].",
+        "pastFi": "Minua häiritsi eniten [hälinä].",
+        "pastSv": "Det som störde mig mest var [sorlet]."
+      }
+    ]
+  },
+  {
+    "id": "kyky-ja-tarve",
+    "nameFi": "Jaksaminen ja tarpeet",
+    "frames": [
+      {
+        "id": "minun-on-vaikea",
+        "fi": "Minun on vaikea [niellä].",
+        "sv": "Jag har svårt att [svälja].",
+        "pastFi": "Minun oli vaikea [niellä].",
+        "pastSv": "Jag hade svårt att [svälja]."
+      },
+      {
+        "id": "pystytko",
+        "fi": "Pystytkö [nostamaan kätesi]?",
+        "sv": "Kan du [lyfta armen]?",
+        "pastFi": "Pystyitkö [nostamaan kätesi]?",
+        "pastSv": "Kunde du [lyfta armen]?"
+      },
+      {
+        "id": "en-jaksa",
+        "fi": "En jaksa [seistä pitkään].",
+        "sv": "Jag orkar inte [stå länge].",
+        "pastFi": "En jaksanut [seistä pitkään].",
+        "pastSv": "Jag orkade inte [stå länge]."
+      },
+      {
+        "id": "mihin-tarvitset",
+        "fi": "Mihin tarvitset [tukea]?",
+        "sv": "Vad behöver du [stöd] till?",
+        "pastFi": "Mihin tarvitsit [tukea]?",
+        "pastSv": "Vad behövde du [stöd] till?"
+      },
+      {
+        "id": "onnistuuko-omin-avuin",
+        "fi": "Onnistutko [nousemaan ylös] omin avuin?",
+        "sv": "Lyckas du [resa dig] på egen hand?",
+        "pastFi": "Onnistuitko [nousemaan ylös] omin avuin?",
+        "pastSv": "Lyckades du [resa dig] på egen hand?"
+      },
+      {
+        "id": "tarvitsen-apua",
+        "fi": "Tarvitsen apua [pukeutumisessa].",
+        "sv": "Jag behöver hjälp med att [klä på mig].",
+        "pastFi": "Tarvitsin apua [pukeutumisessa].",
+        "pastSv": "Jag behövde hjälp med att [klä på mig]."
+      },
+      {
+        "id": "tarvitseeko-minun",
+        "fi": "Tarvitseeko minun [paastota]?",
+        "sv": "Behöver jag [fasta]?",
+        "pastFi": "Tarvitsiko minun [paastota]?",
+        "pastSv": "Behövde jag [fasta]?"
+      },
+      {
+        "id": "ei-tarvitse",
+        "fi": "Sinun ei tarvitse [nousta].",
+        "sv": "Du behöver inte [resa dig].",
+        "pastFi": "Sinun ei tarvinnut [nousta].",
+        "pastSv": "Du behövde inte [resa dig]."
+      },
+      {
+        "id": "minun-taytyy",
+        "fi": "Minun täytyy [pitää tauko].",
+        "sv": "Jag måste [ta en paus].",
+        "pastFi": "Minun täytyi [pitää tauko].",
+        "pastSv": "Jag var tvungen att [ta en paus]."
+      },
+      {
+        "id": "saan-luvan",
+        "fi": "Saan [lähteä kotiin].",
+        "sv": "Jag får [gå hem].",
+        "pastFi": "Sain [lähteä kotiin].",
+        "pastSv": "Jag fick [gå hem]."
+      },
+      {
+        "id": "avulla-ymmarran",
+        "fi": "[Tulkin] avulla ymmärrän paremmin.",
+        "sv": "Med hjälp av [tolken] förstår jag bättre.",
+        "pastFi": "[Tulkin] avulla ymmärsin paremmin.",
+        "pastSv": "Med hjälp av [tolken] förstod jag bättre."
+      },
+      {
+        "id": "en-enaa-pysty",
+        "fi": "En enää pysty [juoksemaan].",
+        "sv": "Jag kan inte längre [springa].",
+        "pastFi": "En enää pystynyt [juoksemaan].",
+        "pastSv": "Jag kunde inte längre [springa]."
+      },
+      {
+        "id": "auttaa-pitamaan",
+        "fi": "[Keppi] auttaa minua pitämään tasapainon.",
+        "sv": "[Käppen] hjälper mig att hålla balansen.",
+        "pastFi": "[Keppi] auttoi minua pitämään tasapainon.",
+        "pastSv": "[Käppen] hjälpte mig att hålla balansen."
+      },
+      {
+        "id": "ilman-naen-huonosti",
+        "fi": "Ilman [silmälaseja] näen huonosti.",
+        "sv": "Utan [glasögon] ser jag dåligt.",
+        "pastFi": "Ilman [silmälaseja] näin huonosti.",
+        "pastSv": "Utan [glasögon] såg jag dåligt."
+      },
+      {
+        "id": "riittaako",
+        "fi": "Riittääkö [yksi tyyny]?",
+        "sv": "Räcker det med [en kudde]?",
+        "pastFi": "Riittikö [yksi tyyny]?",
+        "pastSv": "Räckte det med [en kudde]?"
+      },
+      {
+        "id": "kaipaan",
+        "fi": "Kaipaan [rauhaa ja hiljaisuutta].",
+        "sv": "Jag längtar efter [lugn och ro].",
+        "pastFi": "Kaipasin [rauhaa ja hiljaisuutta].",
+        "pastSv": "Jag längtade efter [lugn och ro]."
+      },
+      {
+        "id": "riittaa-etta",
+        "fi": "Minulle riittää, että [joku on lähellä].",
+        "sv": "För mig räcker det att [någon finns i närheten].",
+        "pastFi": "Minulle riitti, että [joku oli lähellä].",
+        "pastSv": "För mig räckte det att [någon fanns i närheten]."
+      },
+      {
+        "id": "parjaatko-ilman",
+        "fi": "Pärjäätkö ilman [autoa]?",
+        "sv": "Klarar du dig utan [bil]?",
+        "pastFi": "Pärjäsitkö ilman [autoa]?",
+        "pastSv": "Klarade du dig utan [bil]?"
+      },
+      {
+        "id": "kuinka-paljon-tarvitset",
+        "fi": "Kuinka paljon [vettä] tarvitset?",
+        "sv": "Hur mycket [vatten] behöver du?",
+        "pastFi": "Kuinka paljon [vettä] tarvitsit?",
+        "pastSv": "Hur mycket [vatten] behövde du?"
+      },
+      {
+        "id": "kuka-auttaa",
+        "fi": "Kuka auttaa sinua [kotitöissä]?",
+        "sv": "Vem hjälper dig med [hushållssysslorna]?",
+        "pastFi": "Kuka auttoi sinua [kotitöissä]?",
+        "pastSv": "Vem hjälpte dig med [hushållssysslorna]?"
+      },
+      {
+        "id": "en-halua",
+        "fi": "En halua [herättää muita].",
+        "sv": "Jag vill inte [väcka de andra].",
+        "pastFi": "En halunnut [herättää muita].",
+        "pastSv": "Jag ville inte [väcka de andra]."
+      },
+      {
+        "id": "tekee-mieli",
+        "fi": "Minun tekee mieli [jotain kylmää].",
+        "sv": "Jag är sugen på [något kallt].",
+        "pastFi": "Minun teki mieli [jotain kylmää].",
+        "pastSv": "Jag var sugen på [något kallt]."
+      },
+      {
+        "id": "en-uskalla",
+        "fi": "En uskalla [lähteä yksin].",
+        "sv": "Jag vågar inte [gå ensam].",
+        "pastFi": "En uskaltanut [lähteä yksin].",
+        "pastSv": "Jag vågade inte [gå ensam]."
+      },
+      {
+        "id": "oletko-valmis",
+        "fi": "Oletko valmis [lähtemään]?",
+        "sv": "Är du redo att [gå]?",
+        "pastFi": "Olitko valmis [lähtemään]?",
+        "pastSv": "Var du redo att [gå]?"
+      },
+      {
+        "id": "saan-itse-jalkaan",
+        "fi": "Saan [kengät] itse jalkaan.",
+        "sv": "Jag kan ta på mig [skorna] själv.",
+        "pastFi": "Sain [kengät] itse jalkaan.",
+        "pastSv": "Jag kunde ta på mig [skorna] själv."
+      }
+    ]
+  },
+  {
+    "id": "aika-ja-toistuvuus",
+    "nameFi": "Aika ja toistuvuus",
+    "frames": [
+      {
+        "id": "kauanko-kestaa",
+        "fi": "Kuinka kauan [tutkimus] kestää?",
+        "sv": "Hur lång tid tar [undersökningen]?",
+        "pastFi": "Kuinka kauan [tutkimus] kesti?",
+        "pastSv": "Hur lång tid tog [undersökningen]?"
+      },
+      {
+        "id": "minulta-menee-tunti",
+        "fi": "Minulta menee tunti siihen, että [pääsen kotiin].",
+        "sv": "Det tar mig en timme att [komma hem].",
+        "pastFi": "Minulta meni tunti siihen, että [pääsin kotiin].",
+        "pastSv": "Det tog mig en timme att [komma hem]."
+      },
+      {
+        "id": "kuinka-usein-kayt",
+        "fi": "Kuinka usein käyt [apteekissa]?",
+        "sv": "Hur ofta går du till [apoteket]?",
+        "pastFi": "Kuinka usein kävit [apteekissa]?",
+        "pastSv": "Hur ofta gick du till [apoteket]?"
+      },
+      {
+        "id": "joka-aamu",
+        "fi": "Käyn [kävelyllä] joka aamu.",
+        "sv": "Jag tar [en promenad] varje morgon.",
+        "pastFi": "Kävin [kävelyllä] joka aamu.",
+        "pastSv": "Jag tog [en promenad] varje morgon."
+      },
+      {
+        "id": "minulla-on-tapana",
+        "fi": "Minulla on tapana [levätä hetki].",
+        "sv": "Jag brukar [vila en stund].",
+        "pastFi": "Minulla oli tapana [levätä hetki].",
+        "pastSv": "Jag brukade [vila en stund]."
+      },
+      {
+        "id": "toistuuko-viikoittain",
+        "fi": "Toistuuko [sama vaiva] joka viikko?",
+        "sv": "Kommer [samma besvär] tillbaka varje vecka?",
+        "pastFi": "Toistuiko [sama vaiva] joka viikko?",
+        "pastSv": "Kom [samma besvär] tillbaka varje vecka?"
+      },
+      {
+        "id": "yleensa-illalla",
+        "fi": "[Yskä] alkaa yleensä illalla.",
+        "sv": "[Hostan] brukar börja på kvällen.",
+        "pastFi": "[Yskä] alkoi yleensä illalla.",
+        "pastSv": "[Hostan] brukade börja på kvällen."
+      },
+      {
+        "id": "moneltako-alkaa",
+        "fi": "Moneltako [vastaanotto] alkaa?",
+        "sv": "Vilken tid börjar [mottagningen]?",
+        "pastFi": "Moneltako [vastaanotto] alkoi?",
+        "pastSv": "Vilken tid började [mottagningen]?"
+      },
+      {
+        "id": "ehtii-juuri-ja-juuri",
+        "fi": "Hän ehtii juuri ja juuri [junaan].",
+        "sv": "Hon hinner precis med [tåget].",
+        "pastFi": "Hän ehti juuri ja juuri [junaan].",
+        "pastSv": "Hon hann precis med [tåget]."
+      },
+      {
+        "id": "odotan-kunnes",
+        "fi": "Odotan, kunnes [vuoroni tulee].",
+        "sv": "Jag väntar tills [det blir min tur].",
+        "pastFi": "Odotin, kunnes [vuoroni tuli].",
+        "pastSv": "Jag väntade tills [det blev min tur]."
+      },
+      {
+        "id": "ennen-kuin",
+        "fi": "Pidän tauon ennen kuin [jatkan].",
+        "sv": "Jag tar en paus innan [jag fortsätter].",
+        "pastFi": "Pidin tauon ennen kuin [jatkoin].",
+        "pastSv": "Jag tog en paus innan [jag fortsatte]."
+      },
+      {
+        "id": "heti-kun",
+        "fi": "Heti kun [pääsen kotiin], käyn makuulle.",
+        "sv": "Så fort [jag kommer hem] lägger jag mig ner.",
+        "pastFi": "Heti kun [pääsin kotiin], kävin makuulle.",
+        "pastSv": "Så fort [jag kom hem] lade jag mig ner."
+      },
+      {
+        "id": "silla-aikaa-kun",
+        "fi": "Sillä aikaa kun [odotan], luen lehteä.",
+        "sv": "Medan [jag väntar] läser jag tidningen.",
+        "pastFi": "Sillä aikaa kun [odotin], luin lehteä.",
+        "pastSv": "Medan [jag väntade] läste jag tidningen."
+      },
+      {
+        "id": "joko-on-paikalla",
+        "fi": "Joko [lääkäri] on täällä?",
+        "sv": "Är [läkaren] här redan?",
+        "pastFi": "Joko [lääkäri] oli täällä?",
+        "pastSv": "Var [läkaren] här redan?"
+      },
+      {
+        "id": "on-viela-aikaa",
+        "fi": "Minulla on vielä aikaa [levätä].",
+        "sv": "Jag har fortfarande tid att [vila].",
+        "pastFi": "Minulla oli vielä aikaa [levätä].",
+        "pastSv": "Jag hade fortfarande tid att [vila]."
+      },
+      {
+        "id": "en-ehdi",
+        "fi": "En ehdi [syödä aamupalaa].",
+        "sv": "Jag hinner inte [äta frukost].",
+        "pastFi": "En ehtinyt [syödä aamupalaa].",
+        "pastSv": "Jag hann inte [äta frukost]."
+      },
+      {
+        "id": "valilla",
+        "fi": "Välillä [käteni] tärisevät.",
+        "sv": "Ibland skakar [mina händer].",
+        "pastFi": "Välillä [käteni] tärisivät.",
+        "pastSv": "Ibland skakade [mina händer]."
+      },
+      {
+        "id": "vain-lukiessa",
+        "fi": "Tarvitsen [silmälaseja] vain lukiessani.",
+        "sv": "Jag behöver bara [glasögon] när jag läser.",
+        "pastFi": "Tarvitsin [silmälaseja] vain lukiessani.",
+        "pastSv": "Jag behövde bara [glasögon] när jag läste."
+      },
+      {
+        "id": "olla-viela",
+        "fi": "Onko sinulla vielä [kuumetta]?",
+        "sv": "Har du fortfarande [feber]?",
+        "pastFi": "Oliko sinulla vielä [kuumetta]?",
+        "pastSv": "Hade du fortfarande [feber]?"
+      },
+      {
+        "id": "kerran-tunnissa",
+        "fi": "Tarkistan [puhelimeni] kerran tunnissa.",
+        "sv": "Jag kollar [min mobil] en gång i timmen.",
+        "pastFi": "Tarkistin [puhelimeni] kerran tunnissa.",
+        "pastSv": "Jag kollade [min mobil] en gång i timmen."
+      },
+      {
+        "id": "joka-toinen-paiva",
+        "fi": "Vaihdatko [siteen] joka toinen päivä?",
+        "sv": "Byter du [förbandet] varannan dag?",
+        "pastFi": "Vaihdoitko [siteen] joka toinen päivä?",
+        "pastSv": "Bytte du [förbandet] varannan dag?"
+      },
+      {
+        "id": "aika-kuluu-nopeasti",
+        "fi": "Aika kuluu nopeasti, kun [on tekemistä].",
+        "sv": "Tiden går fort när [det finns något att göra].",
+        "pastFi": "Aika kului nopeasti, kun [oli tekemistä].",
+        "pastSv": "Tiden gick fort när [det fanns något att göra]."
+      },
+      {
+        "id": "jatkuu-kerrallaan",
+        "fi": "Tätä jatkuu [muutaman minuutin] kerrallaan.",
+        "sv": "Det håller i sig [några minuter] åt gången.",
+        "pastFi": "Tätä jatkui [muutaman minuutin] kerrallaan.",
+        "pastSv": "Det höll i sig [några minuter] åt gången."
+      },
+      {
+        "id": "yksi-kerrallaan",
+        "fi": "Teen vain [yhden asian] kerrallaan.",
+        "sv": "Jag gör bara [en sak] i taget.",
+        "pastFi": "Tein vain [yhden asian] kerrallaan.",
+        "pastSv": "Jag gjorde bara [en sak] i taget."
+      },
+      {
+        "id": "on-kiire",
+        "fi": "Minulla on kiire [töihin].",
+        "sv": "Jag har bråttom till [jobbet].",
+        "pastFi": "Minulla oli kiire [töihin].",
+        "pastSv": "Jag hade bråttom till [jobbet]."
+      }
+    ]
+  }
+]

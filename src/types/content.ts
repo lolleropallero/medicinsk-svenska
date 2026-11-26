@@ -24,7 +24,13 @@ export interface AnamnesisItem { id: string; patientSv: string; modelQuestionsSv
 export interface AnamnesisSection { id: string; nameFi: string; items: AnamnesisItem[] }
 export interface AnamnesisCase { id: string; nameFi: string; status: PublicationStatus; sections: AnamnesisSection[] }
 
-export type FlashcardClient = Omit<Flashcard, 'status'>;
+export type FlashcardClient = Omit<Flashcard, 'status'> & {
+  frame?: {
+    tense: 'Preesens' | 'Imperfekti';
+    fi: [number, number];
+    sv: [number, number];
+  };
+};
 export type DescriptionCategoryClient = Omit<DescriptionCategory, 'status'>;
 export type DescriptionExerciseClient = Omit<DescriptionExercise, 'status'>;
 export type DeckClient = Omit<Deck, 'status'>;

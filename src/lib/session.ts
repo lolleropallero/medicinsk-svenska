@@ -135,7 +135,7 @@ export function createSession(
 
 export function createNewRoundSession(
   cards: readonly FlashcardClient[],
-  previous: FlashcardSession,
+  previous: Pick<FlashcardSession, 'mode' | 'answerMode' | 'sourceDeckId' | 'direction' | 'requestedAmount' | 'selectedCardIds'>,
   sessionId: string,
   now = Date.now(),
   random: () => number = Math.random,

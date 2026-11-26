@@ -484,6 +484,9 @@
   .site-header {
     min-height: 52px;
   }
+  .site-header .brand-name {
+    display: none;
+  }
   .brand-mark {
     width: 36px;
     height: 32px;

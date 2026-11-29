@@ -25,34 +25,42 @@ async function seedPhraseSession(page: Page, ids: string[], options: { sessionId
   await page.reload();
 }
 
-test('landing, navigation, and setup expose three complete phrase-category links', async ({ page }) => {
+test('phrase setup lists all categories and can start each full deck', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button',{name:'Stäng dagens uppdrag'}).click();
   await expect(page.getByRole('link', { name: 'Fraasit' }).first()).toBeVisible();
   await page.getByRole('link', { name: 'Fraasit' }).first().click();
   await expect(page.getByRole('heading', { name: 'Vastaanottofraasit' })).toBeVisible();
   await expect(page.getByRole('group', { name: 'Fraasien määrä' }).getByLabel('10')).toBeChecked();
-  await expect(page.locator('.category-row')).toHaveCount(3);
-  const expected = [['Taustatiedot', '7 fraasia'], ['Oireet ja vointi', '20 fraasia'], ['Hoito ja lääkitys', '46 fraasia']] as const;
-  for (const [name, count] of expected) {
+  const expected = [
+    ['taustatiedot', 'Taustatiedot', 7],
+    ['oireet-vointi', 'Oireet ja vointi', 20],
+    ['hoito-laakitys', 'Hoito ja lääkitys', 46],
+    ['anamneesi', 'Anamneesi', 50],
+    ['status', 'Status', 18],
+  ] as const;
+  await expect(page.locator('.category-row')).toHaveCount(expected.length);
+  await expect(page.getByRole('link', { name: /Kaikki fraasit.*141 fraasia/ })).toBeVisible();
+  for (const [categoryId, name, count] of expected) {
     const row = page.locator('.category-row').filter({ hasText: name });
     expect(await row.evaluate((element) => element.tagName)).toBe('A');
     await expect(row.locator('a,button')).toHaveCount(0);
-    await expect(row).toContainText(count);
+    await expect(row).toContainText(`${count} fraasia`);
+    await page.getByRole('group', { name: 'Fraasien määrä' }).getByText('Kaikki', { exact: true }).click();
+    await row.click();
+    await expect(page.getByRole('button', { name: 'Näytä vastaus' })).toBeVisible();
+    const state = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY);
+    expect(state.sourceCategoryId).toBe(categoryId);
+    const payload = JSON.parse((await page.locator('#phrases-data').textContent())!);
+    const deck = payload.filter((item: { categoryId: string }) => item.categoryId === categoryId);
+    expect(state.selectedPhraseIds).toHaveLength(count);
+    expect(new Set(state.selectedPhraseIds)).toEqual(new Set(deck.map((item: { id: string }) => item.id)));
+    await page.goto('/fraasit');
   }
-  await expect(page.getByRole('link', { name: /Kaikki fraasit.*73 fraasia/ })).toBeVisible();
-  await page.locator('.category-row').filter({ hasText: 'Oireet ja vointi' }).getByRole('heading').click();
-  await expect(page).toHaveURL(/category=oireet-vointi/);
-  await expect.poll(() => page.evaluate((key) => localStorage.getItem(key) !== null, STORAGE_KEY)).toBe(true);
-  const state = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY);
-  const payload = JSON.parse((await page.locator('#phrases-data').textContent())!);
-  const byId = new Map(payload.map((item: { id: string; categoryId: string }) => [item.id, item.categoryId]));
-  expect(state.selectedPhraseIds).toHaveLength(10);
-  expect(state.selectedPhraseIds.every((id: string) => byId.get(id) === 'oireet-vointi')).toBe(true);
 });
 
 test('10, 25, and Kaikki select unique shuffled phrases and short categories use the whole pool', async ({ page }) => {
-  for (const [label, expected] of [['10', 10], ['25', 25], ['Kaikki', 73]] as const) {
+  for (const [label, expected] of [['10', 10], ['25', 25], ['Kaikki', 141]] as const) {
     await page.goto('/fraasit');
     await page.getByRole('group', { name: 'Fraasien määrä' }).locator('label').filter({ hasText: label }).click();
     await page.getByRole('link', { name: /Kaikki fraasit/ }).click();

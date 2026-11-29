@@ -5,14 +5,16 @@ import flashcards from '../../content/flashcards.json';
 import { validatePhraseContent } from '../../scripts/validate-content';
 
 describe('clinical phrase content', () => {
-  it('has the three exact non-empty categories', () => {
+  it('has the expected categories and phrase counts', () => {
     expect(categories.map(({ id, nameFi }) => ({ id, nameFi }))).toEqual([
       { id: 'taustatiedot', nameFi: 'Taustatiedot' },
       { id: 'oireet-vointi', nameFi: 'Oireet ja vointi' },
       { id: 'hoito-laakitys', nameFi: 'Hoito ja lääkitys' },
+      { id: 'anamneesi', nameFi: 'Anamneesi' },
+      { id: 'status', nameFi: 'Status' },
     ]);
     expect(Object.fromEntries(categories.map((category) => [category.id, phrases.filter((phrase) => phrase.categoryId === category.id).length])))
-      .toEqual({ taustatiedot: 7, 'oireet-vointi': 20, 'hoito-laakitys': 46 });
+      .toEqual({ taustatiedot: 7, 'oireet-vointi': 20, 'hoito-laakitys': 46, anamneesi: 50, status: 18 });
   });
 
   it('validates all phrase content and preserves unique canonical sides', () => {

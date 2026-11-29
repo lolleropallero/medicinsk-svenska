@@ -19,6 +19,8 @@ const requiredPhraseCategories = new Map([
   ['taustatiedot', 'Taustatiedot'],
   ['oireet-vointi', 'Oireet ja vointi'],
   ['hoito-laakitys', 'Hoito ja lääkitys'],
+  ['anamneesi', 'Anamneesi'],
+  ['status', 'Status'],
 ]);
 const answerAlternativePattern = /[\/;\n]|\s+(?:eller|tai)\s+/iu;
 const anamnesisCaseKeys = new Set(['id', 'nameFi', 'status', 'sections']);
@@ -289,7 +291,7 @@ export function validatePhraseContent(categoriesInput: unknown[], phrasesInput: 
     const extra = unknownKeys(raw, phraseKeys);
     check(extra.length === 0, `unknown phrase properties on ${id || '(missing ID)'}: ${extra.join(', ')}`);
     check(id.trim().length > 0, 'phrase missing ID');
-    check(/^fraasi-(?:taustatiedot|oireet-vointi|hoito-laakitys)-[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(id), `invalid semantic phrase ID: ${id || '(missing ID)'}`);
+    check(/^fraasi-[a-z0-9]+(?:-[a-z0-9]+)+$/u.test(id), `invalid semantic phrase ID: ${id || '(missing ID)'}`);
     check(id.startsWith(`fraasi-${categoryId}-`), `phrase ID does not match category on ${id}`);
     check(!ids.has(id), `duplicate phrase ID: ${id}`);
     if (id) ids.add(id);
@@ -318,7 +320,7 @@ export function validatePhraseContent(categoriesInput: unknown[], phrasesInput: 
     }
   }
 
-  check(categoriesInput.length === 3, 'exactly three phrase categories must exist');
+  check(categoriesInput.length === requiredPhraseCategories.size, `exactly ${requiredPhraseCategories.size} phrase categories must exist`);
   for (const [id, nameFi] of requiredPhraseCategories) {
     const matches = categoriesInput.filter((raw) => isRecord(raw) && raw.id === id && raw.nameFi === nameFi && raw.status === 'published');
     check(matches.length === 1, `required published phrase category missing or duplicated: ${id}`);

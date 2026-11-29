@@ -4,7 +4,7 @@ A calm, static study application for Finnish medical students practising medical
 
 ## Scope
 
-V1 is designed only for medical students. It contains eight general decks: Anatomia (136 cards from the supplied exam list), Sairaudet ja vaivat (125), Ensiapu (56), Lääkkeet ja lääkitys (49), Osastot (18), Vastaanotto ja anamneesi (26), Tutkimukset ja hoito (49), and Laboratoriokokeet (45). The 504 general flashcards are accompanied by a six-topic exam collection, 73 clinical phrases in three categories, 51 Swedish descriptions of anatomy and physiology, and one structured anamnesis case (Rintakipu: 39 questions across eight sections). It has no nursing mode, audio, AI, social features, or spaced-repetition algorithm.
+V1 is designed only for medical students. It contains eight general decks: Anatomia (136 cards from the supplied exam list), Sairaudet ja vaivat (125), Ensiapu (56), Lääkkeet ja lääkitys (49), Osastot (18), Vastaanotto ja anamneesi (26), Tutkimukset ja hoito (49), and Laboratoriokokeet (45). The 504 general flashcards are accompanied by a six-topic exam collection, 141 clinical phrases in five categories, 51 Swedish descriptions of anatomy and physiology, and one structured anamnesis case (Rintakipu: 39 questions across eight sections). It has no nursing mode, audio, AI, social features, or spaced-repetition algorithm.
 
 Exercise sessions and long-term progress are stored only in the current browser. They are not tied to an account or synchronized between devices.
 
@@ -100,7 +100,7 @@ Description URLs validate mode, category, amount, round, and session identifier 
 
 ### Clinical phrase sessions
 
-`Vastaanottofraasit` provides Taustatiedot, Oireet ja vointi, and Hoito ja lääkitys categories plus all-phrase practice. Sessions select 10, 25, or all unique phrases. The Finnish cue is recalled actively in Swedish, revealed by tapping the complete card, and self-assessed with `En osannut` or `Osasin`; there is no automatic language scoring.
+`Vastaanottofraasit` provides Taustatiedot, Oireet ja vointi, Hoito ja lääkitys, Anamneesi, and Status categories plus all-phrase practice. Sessions select 10, 25, or all unique phrases. The Finnish cue is recalled actively in Swedish, revealed by tapping the complete card, and self-assessed with `En osannut` or `Osasin`; there is no automatic language scoring.
 
 The typed phrase session persists its exact shuffled selection, current item, reveal and mastery state, attempts, absolute start time, and absolute five-minute retry times under its own browser-storage key. The waiting countdown resumes automatically when a missed phrase is due. A new round retains category and amount while creating a new identifier, timestamp, selection, and empty learning state. Phrase URLs and restored category membership are validated independently of flashcards and descriptions. The shared duration formatter, shuffle seam, controlled clocks, and single retry-delay constant keep timing deterministic in tests.
 

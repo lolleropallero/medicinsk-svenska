@@ -21,6 +21,7 @@ const requiredPhraseCategories = new Map([
   ['hoito-laakitys', 'Hoito ja lääkitys'],
   ['anamneesi', 'Anamneesi'],
   ['status', 'Status'],
+  ['epikriisi', 'Epikriisi'],
 ]);
 const answerAlternativePattern = /[\/;\n]|\s+(?:eller|tai)\s+/iu;
 const anamnesisCaseKeys = new Set(['id', 'nameFi', 'status', 'sections']);

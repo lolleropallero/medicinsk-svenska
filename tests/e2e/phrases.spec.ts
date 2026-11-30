@@ -38,9 +38,10 @@ test('phrase setup lists all categories and can start each full deck', async ({ 
     ['hoito-laakitys', 'Hoito ja lääkitys', 46],
     ['anamneesi', 'Anamneesi', 50],
     ['status', 'Status', 18],
+    ['epikriisi', 'Epikriisi', 25],
   ] as const;
   await expect(page.locator('.category-row')).toHaveCount(expected.length);
-  await expect(page.getByRole('link', { name: /Kaikki fraasit.*141 fraasia/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Kaikki fraasit.*166 fraasia/ })).toBeVisible();
   for (const [categoryId, name, count] of expected) {
     const row = page.locator('.category-row').filter({ hasText: name });
     expect(await row.evaluate((element) => element.tagName)).toBe('A');
@@ -60,7 +61,7 @@ test('phrase setup lists all categories and can start each full deck', async ({ 
 });
 
 test('10, 25, and Kaikki select unique shuffled phrases and short categories use the whole pool', async ({ page }) => {
-  for (const [label, expected] of [['10', 10], ['25', 25], ['Kaikki', 141]] as const) {
+  for (const [label, expected] of [['10', 10], ['25', 25], ['Kaikki', 166]] as const) {
     await page.goto('/fraasit');
     await page.getByRole('group', { name: 'Fraasien määrä' }).locator('label').filter({ hasText: label }).click();
     await page.getByRole('link', { name: /Kaikki fraasit/ }).click();

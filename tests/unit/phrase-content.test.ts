@@ -12,9 +12,10 @@ describe('clinical phrase content', () => {
       { id: 'hoito-laakitys', nameFi: 'Hoito ja lääkitys' },
       { id: 'anamneesi', nameFi: 'Anamneesi' },
       { id: 'status', nameFi: 'Status' },
+      { id: 'epikriisi', nameFi: 'Epikriisi' },
     ]);
     expect(Object.fromEntries(categories.map((category) => [category.id, phrases.filter((phrase) => phrase.categoryId === category.id).length])))
-      .toEqual({ taustatiedot: 7, 'oireet-vointi': 20, 'hoito-laakitys': 46, anamneesi: 50, status: 18 });
+      .toEqual({ taustatiedot: 7, 'oireet-vointi': 20, 'hoito-laakitys': 46, anamneesi: 50, status: 18, epikriisi: 25 });
   });
 
   it('validates all phrase content and preserves unique canonical sides', () => {

@@ -3,5 +3,6 @@
   { "id": "oireet-vointi", "nameFi": "Oireet ja vointi", "status": "published" },
   { "id": "hoito-laakitys", "nameFi": "Hoito ja lääkitys", "status": "published" },
   { "id": "anamneesi", "nameFi": "Anamneesi", "status": "published" },
-  { "id": "status", "nameFi": "Status", "status": "published" }
+  { "id": "status", "nameFi": "Status", "status": "published" },
+  { "id": "epikriisi", "nameFi": "Epikriisi", "status": "published" }
 ]

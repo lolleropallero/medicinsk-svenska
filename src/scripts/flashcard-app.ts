@@ -17,6 +17,7 @@ import {
 } from '../lib/session';
 import { buildSessionUrl, parseSessionRequest } from '../lib/session-url';
 import { formatDuration } from '../lib/time';
+import { bindGradeShortcuts } from '../lib/grade-shortcuts';
 import { partOfSpeechLabel } from '../lib/grammar';
 import type { DeckClient, FlashcardClient } from '../types/content';
 import { dispatchProgress } from '../lib/progress/storage';
@@ -541,15 +542,14 @@ function startApp() {
   });
   writtenContinue.addEventListener('click', () => grade(false, { playOutcome: false }));
   byId<HTMLButtonElement>('new-round').addEventListener('click', startNewRound);
+  bindGradeShortcuts(correctButton, missedButton, controller.signal);
   document.addEventListener('keydown', (event) => {
-    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+    if (event.defaultPrevented || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
     const currentCard = session.currentCardId ? cardById.get(session.currentCardId) : undefined;
     const exerciseType = currentCard ? effectiveExerciseType(currentCard) : session.answerMode;
     if (exerciseType === 'choice' && !session.revealed && /^[1-4]$/u.test(event.key)) {
       choiceOptions.querySelectorAll<HTMLButtonElement>('button')[Number(event.key) - 1]?.click();
     }
-    if (exerciseType === 'cards' && event.key === '1' && session.revealed) grade(true);
-    if (exerciseType === 'cards' && event.key === '2' && session.revealed) grade(false);
   }, { signal: controller.signal });
 
   const clockTimer = window.setInterval(() => {

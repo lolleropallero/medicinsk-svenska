@@ -100,9 +100,9 @@ Description URLs validate mode, category, amount, round, and session identifier 
 
 ### Clinical phrase sessions
 
-`Vastaanottofraasit` provides Taustatiedot, Oireet ja vointi, Hoito ja lääkitys, Anamneesi, Status, and Epikriisi categories plus all-phrase practice. Sessions select 10, 25, or all unique phrases. The Finnish cue is recalled actively in Swedish, revealed by tapping the complete card, and self-assessed with `En osannut` or `Osasin`; there is no automatic language scoring.
+`Vastaanottofraasit` provides Taustatiedot, Oireet ja vointi, Hoito ja lääkitys, Anamneesi, Status, and Epikriisi categories plus all-phrase practice. The 10, 25, 50, and all-phrase choices share the last selected amount with exam and general flashcards. A new user starts with 25. Click the Finnish cue or press Space or Enter on the focused card to reveal the Swedish answer. Grade it with `1` for `Osasin` or `2` for `En osannut`, or use the buttons.
 
-The typed phrase session persists its exact shuffled selection, current item, reveal and mastery state, attempts, absolute start time, and absolute five-minute retry times under its own browser-storage key. The waiting countdown resumes automatically when a missed phrase is due. A new round retains category and amount while creating a new identifier, timestamp, selection, and empty learning state. Phrase URLs and restored category membership are validated independently of flashcards and descriptions. The shared duration formatter, shuffle seam, controlled clocks, and single retry-delay constant keep timing deterministic in tests.
+The phrase session saves the shuffled selection, current phrase, revealed answer, grades, and retry times in the browser. A missed phrase returns after two minutes, when five misses are pending, or when the unseen queue is empty, whichever comes first. The oldest pending phrase returns first. A new round keeps the category and amount and includes about 25% from the preceding round when the pool allows. Choosing all reshuffles the entire pool.
 
 ### Anamnesis sessions
 

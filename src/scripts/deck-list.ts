@@ -1,8 +1,8 @@
 import { buildSessionUrl } from '../lib/session-url';
 import type { Direction } from '../types/content';
-import type { RequestedAmount, SessionMode, VocabularyAnswerMode } from '../lib/session';
+import { parseRequestedAmount, type RequestedAmount, type SessionMode, type VocabularyAnswerMode } from '../lib/session';
 import { WORD_STATS_KEY, clearWordReview, loadWordStats, saveWordStats, selectWeakCardIds, selectDifficultCardIds } from '../lib/vocabulary-stats';
-import { loadUiPreferences, saveUiPreferences } from '../lib/progress/ui-preferences';
+import { loadUiPreferences, rememberCardAmount } from '../lib/progress/ui-preferences';
 
 function initializeDeckList() {
 const starts = document.querySelectorAll<HTMLAnchorElement>('[data-start]');
@@ -21,8 +21,7 @@ function selectedValue(name: string): string | undefined {
 }
 
 function selectedAmount(): RequestedAmount {
-  const value = selectedValue('amount');
-  return value === 'all' ? 'all' : value === '10' ? 10 : value === '50' ? 50 : 25;
+  return parseRequestedAmount(selectedValue('amount') ?? null);
 }
 
 function configurationFor(link: HTMLAnchorElement) {
@@ -80,7 +79,7 @@ function updateLinks() {
 
 radios.forEach((radio) => radio.addEventListener('change', () => {
   if (radio.name === 'amount' && radio.checked) {
-    saveUiPreferences({ ...loadUiPreferences(), cardAmount: selectedAmount() });
+    rememberCardAmount(selectedAmount());
   }
   updateLinks();
 }));

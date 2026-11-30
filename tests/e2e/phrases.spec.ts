@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { continuePastMilestone } from './helpers';
+import type { PhraseSession } from '../../src/lib/phrase-session';
 
 const STORAGE_KEY = 'medicinsk-svenska.phrase-session.v1';
 
@@ -31,7 +32,7 @@ test('phrase setup lists all categories and can start each full deck', async ({ 
   await expect(page.getByRole('link', { name: 'Fraasit' }).first()).toBeVisible();
   await page.getByRole('link', { name: 'Fraasit' }).first().click();
   await expect(page.getByRole('heading', { name: 'Vastaanottofraasit' })).toBeVisible();
-  await expect(page.getByRole('group', { name: 'Fraasien määrä' }).getByLabel('10')).toBeChecked();
+  await expect(page.getByRole('group', { name: 'Fraasien määrä' }).getByLabel('25')).toBeChecked();
   const expected = [
     ['taustatiedot', 'Taustatiedot', 7],
     ['oireet-vointi', 'Oireet ja vointi', 20],
@@ -60,8 +61,8 @@ test('phrase setup lists all categories and can start each full deck', async ({ 
   }
 });
 
-test('10, 25, and Kaikki select unique shuffled phrases and short categories use the whole pool', async ({ page }) => {
-  for (const [label, expected] of [['10', 10], ['25', 25], ['Kaikki', 166]] as const) {
+test('all four amounts select unique shuffled phrases and short categories use the whole pool', async ({ page }) => {
+  for (const [label, expected] of [['10', 10], ['25', 25], ['50', 50], ['Kaikki', 166]] as const) {
     await page.goto('/fraasit');
     await page.getByRole('group', { name: 'Fraasien määrä' }).locator('label').filter({ hasText: label }).click();
     await page.getByRole('link', { name: /Kaikki fraasit/ }).click();
@@ -81,6 +82,39 @@ test('10, 25, and Kaikki select unique shuffled phrases and short categories use
   }, STORAGE_KEY)).toBe(7);
   const ids = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).selectedPhraseIds as string[], STORAGE_KEY);
   expect(ids).toHaveLength(7); expect(new Set(ids).size).toBe(7);
+  await page.getByRole('link', { name: 'Takaisin', exact: true }).click();
+  await expect(page.getByLabel('25', { exact: true })).toBeChecked();
+});
+
+test('a fifth missed phrase brings back the oldest miss with keyboard grading, including after reload', async ({ page }) => {
+  await page.goto('/fraasit/harjoitus?mode=all&amount=50');
+  const readSession = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)!) as PhraseSession, STORAGE_KEY);
+  const reveal = page.getByRole('button', { name: 'Näytä vastaus' });
+  await expect(reveal).toBeFocused();
+  const { selectedPhraseIds } = await readSession();
+  await page.keyboard.press('2');
+  expect((await readSession()).attemptCountByPhrase).toEqual({});
+
+  const grade = async (key: '1' | '2') => {
+    await expect(reveal).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(page.getByRole('button', { name: 'En osannut' })).toBeFocused();
+    await page.keyboard.press(key);
+    await continuePastMilestone(page);
+  };
+  for (let i = 0; i < 4; i++) await grade('2');
+  await grade('1');
+  expect((await readSession()).masteredPhraseIds).toEqual([selectedPhraseIds[4]]);
+  await page.reload();
+  await expect(reveal).toBeFocused();
+  expect((await readSession()).currentPhraseId).toBe(selectedPhraseIds[5]);
+  await grade('2');
+  const retry = await readSession();
+  expect(retry.totalMissedCount).toBe(5);
+  expect(retry.currentPhraseId).toBe(selectedPhraseIds[0]);
+  expect(retry.unseenPhraseQueue).toEqual(selectedPhraseIds.slice(6));
+  await grade('2');
+  expect((await readSession()).currentPhraseId).toBe(selectedPhraseIds[1]);
 });
 
 test('Finnish cue reveals Swedish, restores focus and state, then grading advances', async ({ page }) => {

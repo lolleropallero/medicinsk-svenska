@@ -77,6 +77,7 @@ import {
   type VocabularyAnswerMode,
 } from "../lib/session";
 import { buildPhraseSessionUrl } from "../lib/phrase-url";
+import { lastPhraseAmount } from "../lib/phrase-preferences";
 import {
   isPhraseSessionComplete,
   isStoredPhraseSession,
@@ -366,7 +367,7 @@ function freshSessionUrls(): Record<ExerciseMode, string> {
     phrases: buildPhraseSessionUrl({
       sessionId: crypto.randomUUID(),
       mode: "all",
-      requestedAmount: 10,
+      requestedAmount: lastPhraseAmount(),
     }),
     descriptions: buildDescriptionSessionUrl({
       sessionId: crypto.randomUUID(),

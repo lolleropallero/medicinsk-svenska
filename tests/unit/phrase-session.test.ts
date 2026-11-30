@@ -15,8 +15,8 @@ const context = (session: PhraseSession, expected: PhraseSessionConfiguration = 
 });
 
 describe('phrase selection', () => {
-  it.each([10, 25] as const)('selects %s unique phrases deterministically', (amount) => {
-    const items = Array.from({ length: 40 }, (_, index) => phrase(index));
+  it.each([10, 25, 50] as const)('selects %s unique phrases deterministically', (amount) => {
+    const items = Array.from({ length: 60 }, (_, index) => phrase(index));
     const first = selectPhrases(items, amount, seededRandom(7));
     const second = selectPhrases(items, amount, seededRandom(7));
     expect(first).toHaveLength(amount);
@@ -106,6 +106,13 @@ describe('phrase delayed recall session', () => {
     expect(next.mode).toBe(old.mode); expect(next.sourceCategoryId).toBe(old.sourceCategoryId); expect(next.requestedAmount).toBe(old.requestedAmount);
     expect(next.selectedPhraseIds).not.toEqual(old.selectedPhraseIds);
     expect(next.attemptCountByPhrase).toEqual({}); expect(next.pendingRetries).toEqual([]);
+  });
+  it('mixes 38 new and 12 previous phrases in a new round of 50 when enough are available', () => {
+    const pool = Array.from({ length: 100 }, (_, i) => phrase(i));
+    const previous = createPhraseSession(pool, { ...configuration, requestedAmount: 50 }, 1_000, seededRandom(1));
+    const next = createNewPhraseRound(pool, previous, 'next', 2_000, seededRandom(2));
+    expect(new Set(next.selectedPhraseIds).size).toBe(50);
+    expect(next.selectedPhraseIds.filter(id => previous.selectedPhraseIds.includes(id))).toHaveLength(12);
   });
 });
 

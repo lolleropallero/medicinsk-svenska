@@ -1,9 +1,9 @@
-import { shuffled } from './session';
+import { isRequestedAmount, MAX_PENDING_RETRIES, RETRY_DELAY_MS, selectNextRoundPool, selectSessionCards, type RequestedAmount } from './session';
 import type { ClinicalPhraseClient } from '../types/content';
 
 export const PHRASE_SESSION_SCHEMA_VERSION = 1 as const;
-export const PHRASE_RETRY_DELAY_MS = 2 * 60 * 1000;
-export type PhraseRequestedAmount = 10 | 25 | 'all';
+export const PHRASE_RETRY_DELAY_MS = RETRY_DELAY_MS;
+export const PHRASE_SESSION_KEY = 'medicinsk-svenska.phrase-session.v1';
 export type PhraseSessionMode = 'all' | 'category';
 
 export interface PhrasePendingRetry { phraseId: string; dueAt: number }
@@ -11,7 +11,7 @@ export interface PhraseSessionConfiguration {
   sessionId: string;
   mode: PhraseSessionMode;
   sourceCategoryId?: string;
-  requestedAmount: PhraseRequestedAmount;
+  requestedAmount: RequestedAmount;
 }
 export interface PhraseSession extends PhraseSessionConfiguration {
   schemaVersion: typeof PHRASE_SESSION_SCHEMA_VERSION;
@@ -34,12 +34,10 @@ export interface PhraseValidationContext {
 
 export function selectPhrases(
   phrases: readonly ClinicalPhraseClient[],
-  requestedAmount: PhraseRequestedAmount,
+  requestedAmount: RequestedAmount,
   random: () => number = Math.random,
 ): ClinicalPhraseClient[] {
-  const unique = [...new Map(phrases.map((phrase) => [phrase.id, phrase])).values()];
-  const randomized = shuffled(unique, random);
-  return requestedAmount === 'all' ? randomized : randomized.slice(0, requestedAmount);
+  return selectSessionCards(phrases, requestedAmount, random);
 }
 
 export function createPhraseSession(
@@ -76,7 +74,7 @@ export function revealPhrase(session: PhraseSession): PhraseSession {
 
 export function advancePhraseSession(session: PhraseSession, now = Date.now()): PhraseSession {
   if (session.currentPhraseId) return session;
-  const retryQueueOpen = session.unseenPhraseQueue.length === 0;
+  const retryQueueOpen = session.unseenPhraseQueue.length === 0 || session.pendingRetries.length >= MAX_PENDING_RETRIES;
   const due = session.pendingRetries
     .filter((retry) => retry.dueAt <= now || retryQueueOpen)
     .sort((a, b) => a.dueAt - b.dueAt)[0];
@@ -146,7 +144,8 @@ export function createNewPhraseRound(
   now = Date.now(),
   random: () => number = Math.random,
 ): PhraseSession {
-  let next = createPhraseSession(phrases, {
+  const pool = selectNextRoundPool(phrases, previous.selectedPhraseIds, previous.requestedAmount, random);
+  let next = createPhraseSession(pool, {
     sessionId,
     mode: previous.mode,
     ...(previous.mode === 'category' && previous.sourceCategoryId ? { sourceCategoryId: previous.sourceCategoryId } : {}),
@@ -179,7 +178,7 @@ export function isStoredPhraseSession(value: unknown, context: PhraseValidationC
     (session.mode === 'category'
       ? typeof session.sourceCategoryId === 'string' && context.validCategoryIds.has(session.sourceCategoryId)
       : session.sourceCategoryId === undefined) &&
-    (session.requestedAmount === 10 || session.requestedAmount === 25 || session.requestedAmount === 'all') &&
+    isRequestedAmount(session.requestedAmount) &&
     Array.isArray(selected) && selected.length > 0 && new Set(selected).size === selected.length &&
     selected.every((id) => typeof id === 'string' && context.categoryByPhraseId.has(id)) &&
     Array.isArray(unseen) && Array.isArray(mastered) && Array.isArray(pending) &&

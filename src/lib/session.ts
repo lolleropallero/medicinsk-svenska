@@ -90,11 +90,11 @@ export function shuffled<T>(items: readonly T[], random: () => number = Math.ran
   return result;
 }
 
-export function selectSessionCards(
-  cards: readonly FlashcardClient[],
+export function selectSessionCards<T extends { id: string }>(
+  cards: readonly T[],
   requestedAmount: RequestedAmount,
   random: () => number = Math.random,
-): FlashcardClient[] {
+): T[] {
   const uniqueCards = Array.from(
     new Map(cards.map((card) => [card.id, card])).values(),
   );
@@ -133,6 +133,22 @@ export function createSession(
   };
 }
 
+export function selectNextRoundPool<T extends { id: string }>(
+  cards: readonly T[],
+  previousSelection: readonly string[],
+  requestedAmount: RequestedAmount,
+  random: () => number,
+): T[] {
+  const pool = selectSessionCards(cards, 'all', random);
+  const previousIds = new Set(previousSelection);
+  const newCards = pool.filter((card) => !previousIds.has(card.id));
+  const reviewCards = pool.filter((card) => previousIds.has(card.id));
+  const count = requestedAmount === 'all' ? pool.length : Math.min(requestedAmount, pool.length);
+  // Round the new-card share to whole cards and fill any shortage from the other group.
+  const newCount = Math.min(newCards.length, Math.max(Math.round(count * 0.75), count - reviewCards.length));
+  return [...newCards.slice(0, newCount), ...reviewCards.slice(0, count - newCount)];
+}
+
 export function createNewRoundSession(
   cards: readonly FlashcardClient[],
   previous: Pick<FlashcardSession, 'mode' | 'answerMode' | 'sourceDeckId' | 'direction' | 'requestedAmount' | 'selectedCardIds'>,
@@ -143,14 +159,7 @@ export function createNewRoundSession(
 ): FlashcardSession {
   let roundCards = cards;
   if (options.mixPreviousRound && (previous.mode === 'deck' || previous.mode === 'lucky')) {
-    const pool = selectSessionCards(cards, 'all', random);
-    const previousIds = new Set(previous.selectedCardIds);
-    const newCards = pool.filter((card) => !previousIds.has(card.id));
-    const reviewCards = pool.filter((card) => previousIds.has(card.id));
-    const count = previous.requestedAmount === 'all' ? pool.length : Math.min(previous.requestedAmount, pool.length);
-    // Round the new-card share to whole cards and fill any shortage from the other group.
-    const newCount = Math.min(newCards.length, Math.max(Math.round(count * 0.75), count - reviewCards.length));
-    roundCards = [...newCards.slice(0, newCount), ...reviewCards.slice(0, count - newCount)];
+    roundCards = selectNextRoundPool(cards, previous.selectedCardIds, previous.requestedAmount, random);
   }
 
   let next = createSession(roundCards, {
@@ -287,10 +296,17 @@ export function isSessionComplete(session: FlashcardSession): boolean {
   );
 }
 
-export function parseRequestedAmount(value: string | null): RequestedAmount {
+export function isRequestedAmount(value: unknown): value is RequestedAmount {
+  return value === 10 || value === 25 || value === 50 || value === 'all';
+}
+
+export function parseSessionAmount(value: string | null): RequestedAmount | null {
   if (value === '10' || value === '25' || value === '50') return Number(value) as 10 | 25 | 50;
-  if (value === 'all') return 'all';
-  return 25;
+  return value === 'all' ? 'all' : null;
+}
+
+export function parseRequestedAmount(value: string | null): RequestedAmount {
+  return parseSessionAmount(value) ?? 25;
 }
 
 export function isReasonableSessionId(value: unknown): value is string {
@@ -318,10 +334,7 @@ export function isStoredSession(value: unknown, context: SessionValidationContex
       ? typeof session.sourceDeckId === 'string' && session.sourceDeckId.length > 0 && context.validDeckIds.has(session.sourceDeckId)
       : session.sourceDeckId === undefined) &&
     (session.direction === 'sv-fi' || session.direction === 'fi-sv') &&
-    (session.requestedAmount === 10 ||
-      session.requestedAmount === 25 ||
-      session.requestedAmount === 50 ||
-      session.requestedAmount === 'all') &&
+    isRequestedAmount(session.requestedAmount) &&
     Array.isArray(selected) &&
     selected.length > 0 &&
     new Set(selected).size === selected.length &&

@@ -5,6 +5,7 @@ import {
   gradePhrase,
   isPhraseSessionComplete,
   isStoredPhraseSession,
+  PHRASE_SESSION_KEY,
   phraseNextRetryAt,
   revealPhrase,
   summarizePhraseSession,
@@ -13,6 +14,8 @@ import {
 } from '../lib/phrase-session';
 import { buildPhraseSessionUrl, parsePhraseRequest } from '../lib/phrase-url';
 import { formatDuration } from '../lib/time';
+import { bindGradeShortcuts } from '../lib/grade-shortcuts';
+import { rememberCardAmount } from '../lib/progress/ui-preferences';
 import type { ClinicalPhraseClient, PhraseCategoryClient } from '../types/content';
 import { dispatchProgress } from '../lib/progress/storage';
 import { startActiveTime } from '../lib/progress/active-time';
@@ -22,7 +25,6 @@ import { requestFeedback } from '../lib/motion/feedback';
 function initializePhraseApp() {
 if (!document.getElementById('phrases-data')) return;
 const controller = new AbortController();
-const STORAGE_KEY = 'medicinsk-svenska.phrase-session.v1';
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const phrases = JSON.parse(byId<HTMLScriptElement>('phrases-data').textContent ?? '[]') as ClinicalPhraseClient[];
 const categories = JSON.parse(byId<HTMLScriptElement>('phrase-categories-data').textContent ?? '[]') as PhraseCategoryClient[];
@@ -60,7 +62,7 @@ function startApp() {
     ? parsed.value as PhraseSessionConfiguration
     : { ...parsed.value, sessionId: crypto.randomUUID() };
   if (!parsed.value.sessionId) {
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(PHRASE_SESSION_KEY);
     history.replaceState(null, '', buildPhraseSessionUrl(configuration, location.pathname));
   }
   const pool = configuration.mode === 'category'
@@ -70,7 +72,7 @@ function startApp() {
 
   function readStored(): { kind: 'missing' } | { kind: 'valid'; session: PhraseSession } | { kind: 'invalid' } {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(PHRASE_SESSION_KEY);
       if (raw === null) return { kind: 'missing' };
       const value: unknown = JSON.parse(raw);
       return isStoredPhraseSession(value, { categoryByPhraseId, validCategoryIds, expected: configuration })
@@ -80,6 +82,7 @@ function startApp() {
   const stored = readStored();
   if (stored.kind === 'invalid') return showError();
   let session = stored.kind === 'valid' ? stored.session : createPhraseSession(pool, configuration);
+  if (stored.kind === 'missing') rememberCardAmount(configuration.requestedAmount);
   const sourceId=session.mode==='all'?'all':session.sourceCategoryId!;
   dispatchProgress({type:'session-started',eventId:`phrases:${session.sessionId}:started`,sessionId:session.sessionId,mode:'phrases',sourceId,selectedCount:session.selectedPhraseIds.length,occurredAt:session.startedAt});
   let grading = false;
@@ -87,7 +90,7 @@ function startApp() {
     ? 'Kaikki fraasit' : categoryById.get(session.sourceCategoryId ?? '')?.nameFi ?? 'Vastaanottofraasit';
 
   function persist() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(session)); } catch { /* NOSONAR: validated same-origin session state, never interpreted as markup. */ }
+    try { localStorage.setItem(PHRASE_SESSION_KEY, JSON.stringify(session)); } catch { /* NOSONAR: validated same-origin session state, never interpreted as markup. */ }
   }
   function updateClocks(now = Date.now()) {
     const milliseconds = Math.max(0, now - session.startedAt);
@@ -188,6 +191,7 @@ function startApp() {
   card.addEventListener('click', reveal);
   missed.addEventListener('click', () => grade(false));
   correct.addEventListener('click', () => grade(true));
+  bindGradeShortcuts(correct, missed, controller.signal);
   byId<HTMLButtonElement>('phrase-new-round').addEventListener('click', newRound);
   const clockTimer = window.setInterval(() => {
     const waiting = !session.currentPhraseId && !isPhraseSessionComplete(session);

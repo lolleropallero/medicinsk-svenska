@@ -5,12 +5,13 @@ const categories = new Set(['oireet-vointi']);
 describe('phrase session URLs', () => {
   it('parses all and category configurations', () => {
     expect(parsePhraseRequest('?mode=all&amount=10', categories)).toEqual({ ok: true, value: { mode: 'all', requestedAmount: 10, sessionId: null } });
+    expect(parsePhraseRequest('?mode=all&amount=50', categories)).toEqual({ ok: true, value: { mode: 'all', requestedAmount: 50, sessionId: null } });
     expect(parsePhraseRequest('?mode=category&category=oireet-vointi&amount=25&session=test-1', categories)).toEqual({
       ok: true, value: { mode: 'category', sourceCategoryId: 'oireet-vointi', requestedAmount: 25, sessionId: 'test-1' },
     });
   });
   it.each([
-    '?mode=unknown&amount=10', '?mode=all&amount=50', '?mode=category&amount=10',
+    '?mode=unknown&amount=10', '?mode=all&amount=75', '?mode=category&amount=10',
     '?mode=category&category=missing&amount=10', '?mode=all&category=oireet-vointi&amount=10',
     '?mode=all&amount=10&session=%20',
   ])('fails closed for %s', (search) => expect(parsePhraseRequest(search, categories)).toEqual({ ok: false }));

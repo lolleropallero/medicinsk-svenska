@@ -138,7 +138,7 @@
   { "id": "fraasi-status-andas-djupt-genom-munnen", "categoryId": "status", "fi": "Hengitä syvään suun kautta.", "sv": "Andas djupt genom munnen.", "status": "published" },
   { "id": "fraasi-status-du-kan-andas-som-vanligt", "categoryId": "status", "fi": "Voit hengittää normaalisti.", "sv": "Du kan andas som vanligt.", "status": "published" },
   { "id": "fraasi-status-gapa-och-sag-aaa", "categoryId": "status", "fi": "Avaa suu ja sano aa.", "sv": "Gapa och säg aaa.", "status": "published" },
-  { "id": "fraasi-status-folj-mitt-finger-med-blicken", "categoryId": "status", "fi": "Seuraa sormeani katseellasi.", "sv": "Följ mitt finger med blicken.", "status": "published" },
+  { "id": "fraasi-status-folj-mitt-finger-med-blicken", "categoryId": "status", "fi": "Seuraa sormeani katseellasi.", "sv": "Följ mitt finger med ögonen.", "status": "published" },
   { "id": "fraasi-status-nu-kanner-jag-pa-din-mage", "categoryId": "status", "fi": "Tunnustelen nyt vatsaasi.", "sv": "Nu känner jag på din mage.", "status": "published" },
   { "id": "fraasi-status-sag-till-om-det-gor-ont", "categoryId": "status", "fi": "Sano, jos sattuu.", "sv": "Säg till om det gör ont.", "status": "published" },
   { "id": "fraasi-status-gor-det-ont-nar-jag-trycker-har", "categoryId": "status", "fi": "Sattuuko, kun painan tästä?", "sv": "Gör det ont när jag trycker här?", "status": "published" },

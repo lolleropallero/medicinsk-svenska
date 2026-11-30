@@ -166,7 +166,7 @@
   { "id": "fraasi-epikriisi-det-blev-lattare-att-andas", "categoryId": "epikriisi", "fi": "Hengitys helpottui.", "sv": "Det blev lättare att andas.", "status": "published" },
   { "id": "fraasi-epikriisi-smartan-gick-over", "categoryId": "epikriisi", "fi": "Kipu hävisi.", "sv": "Smärtan gick över.", "status": "published" },
   { "id": "fraasi-epikriisi-patienten-kunde-ga-sjalv-igen", "categoryId": "epikriisi", "fi": "Potilas pystyi taas kävelemään itse.", "sv": "Patienten kunde gå själv igen.", "status": "published" },
-  { "id": "fraasi-epikriisi-patienten-fick-aka-hem-i-dag", "categoryId": "epikriisi", "fi": "Potilas kotiutui tänään.", "sv": "Patienten fick åka hem i dag.", "status": "published" },
+  { "id": "fraasi-epikriisi-patienten-fick-aka-hem-i-dag", "categoryId": "epikriisi", "fi": "Potilas kotiutui tänään.", "sv": "Patienten skrevs ut i dag.", "status": "published" },
   { "id": "fraasi-epikriisi-antibiotikabehandlingen-fortsatter-hemma", "categoryId": "epikriisi", "fi": "Antibioottihoito jatkuu kotona.", "sv": "Antibiotikabehandlingen fortsätter hemma.", "status": "published" },
   { "id": "fraasi-epikriisi-patienten-har-ett-aterbesok-om-en-vecka", "categoryId": "epikriisi", "fi": "Potilaalla on kontrolliaika viikon kuluttua.", "sv": "Patienten har ett återbesök om en vecka.", "status": "published" },
   { "id": "fraasi-epikriisi-vi-vantar-fortfarande-pa-svaret-fran-urinodlingen", "categoryId": "epikriisi", "fi": "Odotamme vielä virtsaviljelyn vastausta.", "sv": "Vi väntar fortfarande på svaret från urinodlingen.", "status": "published" }
